@@ -9,5 +9,6 @@ Digitaalisen median mallinnus ja tulostus -tutkinnon osan töissä tarvittavia l
 
 # Käsitemalli
 SQL Power Architect -ohjelmalla luotu käsitemalli näyttää seuraavalta:
-![javaw_5lLZ81U4L9](https://github.com/user-attachments/assets/f9549db4-6c24-42c5-a72a-1f2ae8045780)
+
+![image](https://github.com/user-attachments/assets/1239fd3c-13d5-4f25-8614-8f1d04ad291e)
 
