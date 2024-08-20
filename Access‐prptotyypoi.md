@@ -4,7 +4,7 @@ Silloin, kun halutaan nopeasti näyttää asiakkaalle sovelluksen toimintaa, teh
 # SQL Server näkymät
 Käyttöliittymässä tarvitaan usein useammasta taulusta saatavia tietoja tai joudutaan yhdistämään eri sarakkeiden tietoja. Luomalla näkymiä tietokantapalvelimelle saadaan tarvittavat tiedot. Seuraavassa esimerkissä luodaan näkymä, jolla yhdistetään sukunimi ja etunimi yhdeksi tiedoksi Accessin yhdistelmäruutua (combo box) varten:
 
-```sql
+```tsql
 USE [Laite3]
 GO
 
