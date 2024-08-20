@@ -21,4 +21,14 @@ SELECT        TOP (100) PERCENT LainaajaID, Sukunimi + ' ' + Etunimi AS Kokonimi
 FROM            dbo.Lainaaja
 GO
 ```
+Näkymää hyödynnetään seuraavassa lomakkeessa:
+
 ![Laitelainauslomake](https://github.com/user-attachments/assets/6fdec4e6-0f2b-4a06-99d3-8b94f8130c85)
+
+Sovellusta varten tarvitaan seuraavat näkymät
+
+* Lainassa olevat laitteet: lainauspäivä on määritelty, palautuspäivä puuttuu
+* Vapaat laitteet, ei lainauspäivää, joka tänään tai tulevaisuudessa
+* Laitteet, joista varaus nyt tai tulevaisuudessa
+
+:bulb: NULL-arvot, suurempi tai yhtäsuuri, joukko-opillinen erotus (EXCEPT)
