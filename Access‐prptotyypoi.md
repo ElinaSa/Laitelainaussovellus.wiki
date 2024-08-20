@@ -21,3 +21,4 @@ SELECT        TOP (100) PERCENT LainaajaID, Sukunimi + ' ' + Etunimi AS Kokonimi
 FROM            dbo.Lainaaja
 GO
 ```
+![Laitelainauslomake](https://github.com/user-attachments/assets/6fdec4e6-0f2b-4a06-99d3-8b94f8130c85)
