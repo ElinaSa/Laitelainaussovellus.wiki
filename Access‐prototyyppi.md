@@ -13,6 +13,32 @@ SET ANSI_NULLS ON
 GO
 
 SET QUOTED_IDENTIFIER ON
+
+## Näkymä lainassa olevista laitteista
+
+Seuraava SQL Skripti....
+
+```tsql
+-- Näkymä, joka näyttää lainassa olevien laitteiden listan ja niiden lainaajat
+USE [Laite3]
+GO
+
+/****** Object:  View [dbo].[LainassaOlevatLaitteet]    Script Date: 22.8.2024 9.43.53 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [dbo].[LainassaOlevatLaitteet]
+AS
+SELECT        dbo.Laite.Laitetyyppi, dbo.Laite.Nimi, dbo.Lainaus.Lainauspaiva, dbo.Lainaaja.Sukunimi, dbo.Lainaaja.Etunimi, dbo.Lainaaja.Ryhma, dbo.Lainaus.Palautuspaiva
+FROM            dbo.Lainaus INNER JOIN
+                         dbo.Laite ON dbo.Lainaus.LaiteID = dbo.Laite.LaiteID INNER JOIN
+                         dbo.Lainaaja ON dbo.Lainaus.LainaajaID = dbo.Lainaaja.LainaajaID
+WHERE        (dbo.Lainaus.Palautuspaiva IS NULL)
+GO
+
 GO
 
 CREATE VIEW [dbo].[LainaajaLista]
