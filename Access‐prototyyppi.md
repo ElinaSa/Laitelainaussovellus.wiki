@@ -19,6 +19,22 @@ SET QUOTED_IDENTIFIER ON
 Seuraava SQL Skripti....
 
 ```tsql
+
+Näkymää hyödynnetään seuraavassa lomakkeessa:
+
+![Laitelainauslomake](https://github.com/user-attachments/assets/6fdec4e6-0f2b-4a06-99d3-8b94f8130c85)
+
+Sovellusta varten tarvitaan seuraavat näkymät
+
+* Lainassa olevat laitteet: lainauspäivä on määritelty, palautuspäivä puuttuu
+* Vapaat laitteet: ei lainauspäivää, joka olisi tänään tai tulevaisuudessa ja palautupäivä kirjaamatta
+* Laitteet, joista varaus nyt tai tulevaisuudessa
+* Laitteet, jotka ovat lainassa tai niistä on varaus tälle päivälle eli onko laite tänään varattu
+* Laitteet jotka ovat tänään vapaana
+* Laitteet, jotka ovat vapaana halutulla aikavälillä
+
+:bulb: NULL-arvot, suurempi tai yhtäsuuri, joukko-opillinen erotus (EXCEPT)
+
 -- Näkymä, joka näyttää lainassa olevien laitteiden listan ja niiden lainaajat
 USE [Laite3]
 GO
@@ -47,17 +63,3 @@ SELECT        TOP (100) PERCENT LainaajaID, Sukunimi + ' ' + Etunimi AS Kokonimi
 FROM            dbo.Lainaaja
 GO
 ```
-Näkymää hyödynnetään seuraavassa lomakkeessa:
-
-![Laitelainauslomake](https://github.com/user-attachments/assets/6fdec4e6-0f2b-4a06-99d3-8b94f8130c85)
-
-Sovellusta varten tarvitaan seuraavat näkymät
-
-* Lainassa olevat laitteet: lainauspäivä on määritelty, palautuspäivä puuttuu
-* Vapaat laitteet: ei lainauspäivää, joka olisi tänään tai tulevaisuudessa ja palautupäivä kirjaamatta
-* Laitteet, joista varaus nyt tai tulevaisuudessa
-* Laitteet, jotka ovat lainassa tai niistä on varaus tälle päivälle eli onko laite tänään varattu
-* Laitteet jotka ovat tänään vapaana
-* Laitteet, jotka ovat vapaana halutulla aikavälillä
-
-:bulb: NULL-arvot, suurempi tai yhtäsuuri, joukko-opillinen erotus (EXCEPT)
