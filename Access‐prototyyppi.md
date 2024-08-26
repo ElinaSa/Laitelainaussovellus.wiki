@@ -84,22 +84,100 @@ FROM            dbo.KaikkiVaraukset
 WHERE        (Paattyy >= GETDATE())
 GO
 ```
-Näkymä näyttää varauksen tiedot, mikäli varaus päättyy tulevaisuudessa tai kuluvan päivän kuluessa. *Getdate()* -funktio palauttaa kuluvan päivän päivämäärän.
+Näkymä näyttää varauksen tiedot, mikäli varaus päättyy tulevaisuudessa tai kuluvan päivän kuluessa. `Getdate()` -funktio palauttaa kuluvan päivän päivämäärän.
 
 ## Listat laitetunnuksista
 Varattujen ja lainassa olevien laitteiden selvittämiseksi tietokantaan on luotu seuraavat näkymät
-- IDListaLainassa, joka antaa listana palauttamattomien laitteiden ID:t
-- IDListaVarausTanaan, joka listaa laitteet, joilla on varaus kuluvana päivänä
-- IDListaEiVapaaTanaan on unioni kahdesta edellisestä näkymästä. Listaa ID:t sekä lainassa olevista, että varatuista laitteista
-- IDListaVapaatLaitteetTanaan on lista kuluvana päivänä lainattavissa olevien laitteiden tunnuksista. Se on toteutettu joukko-opillisena erotuksena
+* IDListaLainassa, joka antaa listana palauttamattomien laitteiden ID:t
+* IDListaVarausTanaan, joka listaa laitteet, joilla on varaus kuluvana päivänä
+* IDListaEiVapaaTanaan on unioni kahdesta edellisestä näkymästä. Listaa ID:t sekä lainassa olevista, että varatuista laitteista
+* IDListaVapaatLaitteetTanaan on lista kuluvana päivänä lainattavissa olevien laitteiden tunnuksista. Se on toteutettu joukko-opillisena erotuksena
 
 ### IDListaLainassa
+```tsql
+USE [Laite3]
+GO
+
+/****** Object:  View [dbo].[IDListaLainassa]    Script Date: 26.8.2024 12.07.08 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [dbo].[IDListaLainassa]
+AS
+SELECT        LaiteID
+FROM            dbo.Lainaus
+WHERE        (Palautuspaiva IS NULL)
+GO
+```
 
 ### IDListaVarausTanaan
+```tsql
+USE [Laite3]
+GO
+
+/****** Object:  View [dbo].[IDListaVarausTanaan]    Script Date: 26.8.2024 12.12.26 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [dbo].[IDListaVarausTanaan]
+AS
+SELECT        LaiteID
+FROM            dbo.Varaus
+WHERE        (Paattyy >= GETDATE()) AND (Alkaa <= GETDATE())
+GO
+```
+
 
 ### IDListaEiVapaa
+```tsql
+USE [Laite3]
+GO
+
+/****** Object:  View [dbo].[IDListaEiVapaa]    Script Date: 26.8.2024 12.13.41 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [dbo].[IDListaEiVapaa]
+AS
+SELECT        dbo.IDListaLainassa.LaiteID
+FROM            dbo.IDListaLainassa
+                       UNION
+SELECT     dbo.IDListaVarausTanaan.LaiteID
+FROM      dbo.IDListaVarausTanaan
+GO
+```
 
 ### IDListaVapaatLaitteetTanaan
+```tsql
+USE [Laite3]
+GO
+
+/****** Object:  View [dbo].[IDListaVapaatLaitteetTanaan]    Script Date: 26.8.2024 12.14.57 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [dbo].[IDListaVapaatLaitteetTanaan]
+AS
+SELECT         dbo.Laite.LaiteID
+FROM            dbo.Laite 
+EXCEPT
+SELECT        dbo.IDListaEiVapaa.LaiteID
+FROM             dbo.IDListaEiVapaa
+GO
+```
+
 
 Joukko-opillisen erotuksen sijaan olisi voinut myös käyttää listaehtoa:
 ```tsql
