@@ -63,4 +63,24 @@ FROM            dbo.Lainaus INNER JOIN
                          dbo.Lainaaja ON dbo.Lainaus.LainaajaID = dbo.Lainaaja.LainaajaID
 WHERE        (dbo.Lainaus.Palautuspaiva IS NULL)
 GO
+```
+## Aktiiviset varaukset
+Aktiiviset varaukset saadaan seuraavasta näkymästä:
+```tsql
+USE [Laite3]
+GO
 
+/****** Object:  View [dbo].[AktiivisetVaraukset]    Script Date: 22.8.2024 13.18.19 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [dbo].[AktiivisetVaraukset]
+AS
+SELECT        Laitetyyppi, Nimi, Alkaa, Paattyy, Etunimi, Sukunimi, Ryhma
+FROM            dbo.KaikkiVaraukset
+WHERE        (Paattyy >= GETDATE())
+GO
+```
