@@ -84,3 +84,32 @@ FROM            dbo.KaikkiVaraukset
 WHERE        (Paattyy >= GETDATE())
 GO
 ```
+Näkymä näyttää varauksen tiedot, mikäli varaus päättyy tulevaisuudessa tai kuluvan päivän kuluessa. *Getdate()* -funktio palauttaa kuluvan päivän päivämäärän.
+
+## Listat laitetunnuksista
+Varattujen ja lainassa olevien laitteiden selvittämiseksi tietokantaan on luotu seuraavat näkymät
+- IDListaLainassa, joka antaa listana palauttamattomien laitteiden ID:t
+- IDListaVarausTanaan, joka listaa laitteet, joilla on varaus kuluvana päivänä
+- IDListaEiVapaaTanaan on unioni kahdesta edellisestä näkymästä. Listaa ID:t sekä lainassa olevista, että varatuista laitteista
+- IDListaVapaatLaitteetTanaan on lista kuluvana päivänä lainattavissa olevien laitteiden tunnuksista. Se on toteutettu joukko-opillisena erotuksena
+
+### IDListaLainassa
+
+### IDListaVarausTanaan
+
+###IDListaEiVapaa
+
+###IDListaVapaatLaitteetTanaan
+
+Joukko-opillisen erotuksen sijaan olisi voinut myös käyttää listaehtoa:
+```tsql
+-- Esimerkki listan käyttämisestä kyselyn ehtona
+USE [Laite3]
+GO
+
+SELECT *
+FROM dbo.Laite
+WHERE LaiteID NOT IN (SELECT dbo.IDListaEiVapaa.LaiteID FROM dbo.IDListaEiVapaa)
+```
+
+
