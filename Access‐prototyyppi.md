@@ -13,12 +13,16 @@ SET ANSI_NULLS ON
 GO
 
 SET QUOTED_IDENTIFIER ON
+GO
 
-## Näkymä lainassa olevista laitteista
+CREATE VIEW [dbo].[LainaajaLista]
+AS
+SELECT        TOP (100) PERCENT LainaajaID, Sukunimi + ' ' + Etunimi AS Kokonimi
+FROM            dbo.Lainaaja
+GO
+```
 
-Seuraava SQL Skripti....
 
-```tsql
 
 Näkymää hyödynnetään seuraavassa lomakkeessa:
 
@@ -35,6 +39,11 @@ Sovellusta varten tarvitaan seuraavat näkymät
 
 :bulb: NULL-arvot, suurempi tai yhtäsuuri, joukko-opillinen erotus (EXCEPT)
 
+## Näkymä lainassa olevista laitteista
+
+Seuraava SQL Skripti....
+
+```tsql
 -- Näkymä, joka näyttää lainassa olevien laitteiden listan ja niiden lainaajat
 USE [Laite3]
 GO
@@ -55,11 +64,3 @@ FROM            dbo.Lainaus INNER JOIN
 WHERE        (dbo.Lainaus.Palautuspaiva IS NULL)
 GO
 
-GO
-
-CREATE VIEW [dbo].[LainaajaLista]
-AS
-SELECT        TOP (100) PERCENT LainaajaID, Sukunimi + ' ' + Etunimi AS Kokonimi
-FROM            dbo.Lainaaja
-GO
-```
