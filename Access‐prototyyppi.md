@@ -211,4 +211,6 @@ FROM            dbo.Laite INNER JOIN
 GO
 
 ```
+Tämän näkymän avulla on toteutettu lomake `Uusi Lainauslomake`joka antaa ottaa lainaan vain vapaana olevia laitteita:
+![image](https://github.com/user-attachments/assets/91266d8c-fe6d-467a-b8a9-eb3266e6d426)
 
