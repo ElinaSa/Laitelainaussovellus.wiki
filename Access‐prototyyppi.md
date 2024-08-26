@@ -97,9 +97,9 @@ Varattujen ja lainassa olevien laitteiden selvittämiseksi tietokantaan on luotu
 
 ### IDListaVarausTanaan
 
-###IDListaEiVapaa
+### IDListaEiVapaa
 
-###IDListaVapaatLaitteetTanaan
+### IDListaVapaatLaitteetTanaan
 
 Joukko-opillisen erotuksen sijaan olisi voinut myös käyttää listaehtoa:
 ```tsql
