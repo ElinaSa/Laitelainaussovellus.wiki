@@ -41,7 +41,7 @@ Sovellusta varten tarvitaan seuraavat näkymät
 
 ## Näkymä lainassa olevista laitteista
 
-Seuraava SQL Skripti....
+Seuraava SQL skripti luo näkymän, joka näyttää lainassa olevien laitteiden ja niiden lainaajien perustiedot
 
 ```tsql
 -- Näkymä, joka näyttää lainassa olevien laitteiden listan ja niiden lainaajat
