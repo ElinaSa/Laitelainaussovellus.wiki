@@ -111,5 +111,8 @@ SELECT *
 FROM dbo.Laite
 WHERE LaiteID NOT IN (SELECT dbo.IDListaEiVapaa.LaiteID FROM dbo.IDListaEiVapaa)
 ```
+Esimerkissä näytetään laitteen kaikki tiedot. Jos halutaan pelkät ID:t, muutetaan tähden tilalle *dbo.Laite.LaiteID*.
+
+Joukko-opin avulla tuotetussa vapaiden laitteiden ID-listanäkymää käytetään lopuksi Laitevalinta-yhdistelmäruudun tietolähteenä luomalla seuraava näkymä:
 
 
